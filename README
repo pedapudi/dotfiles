@@ -7,3 +7,22 @@ The writing skill is in skills/writing/SKILL.md. It defines rules for
 clear, self-contained prose. The reference directory contains editing
 examples and a verification checklist. Copy the entire skills/writing
 directory into your assistant's skills directory to include these references.
+
+The agent-delegate skill is in skills/agent-delegate. It hands a task to
+another command-line agent (Claude Code, Codex or Gemini through agy) with
+quota checks, an isolated worktree, a self-contained brief and a result review.
+Copy the whole directory, scripts included, into the skills directory.
+
+Assistant instructions
+----------------------
+
+agents/AGENTS.md holds the working principles every session loads. Install it
+as ~/.claude/CLAUDE.md for Claude Code and ~/.codex/AGENTS.md for Codex.
+
+claude/hooks/agent-launched.sh is a Claude Code hook. It runs each time the
+assistant launches a subagent and reminds it that supervising the work is its
+own job: watch the agent's evidence and step in when the work stops converging,
+rather than handing the agent fixed limits. It makes no model call and adds
+about 75 tokens per launch. To install it, copy the script to
+~/.claude/hooks/, make it executable, and merge claude/settings.hooks.json into
+the "hooks" section of ~/.claude/settings.json.
