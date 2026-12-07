@@ -194,3 +194,17 @@ training data, at no cost to its gains."
 *(The recall gain came from supervision; the tool's measured
 contribution was choosing a repair and bounding the damage. Each clause
 now claims exactly what its experiment showed.)*
+
+## Working labels in a status update
+
+**Before:** "Deploy c2 on the XIAO? It meets the XIAO's bar and saves about
+0.48 s; c5 needs expand8, then a8_v3_c2_punct goes into the manifest."
+**After:** "Should the XIAO switch to the V3 model with 8-bit activations on
+the layers whose weights are already 8-bit? It is as accurate as today's
+model and recognizes the reference clip in 6.99 s instead of 7.47 s.
+Extending 8-bit activations to the layers with 4-bit weights needs a new
+kernel that widens those weights to 8 bits first."
+*(Owner's correction. The candidate names, the kernel nickname and the
+directory name came from the study and the agents' work; the reader saw
+them first in the question. Each is replaced by what it is; the directory
+name belongs only in the instruction that installs it.)*

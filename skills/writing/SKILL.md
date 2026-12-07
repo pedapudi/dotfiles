@@ -76,6 +76,17 @@ precision and use the vocabulary that background supports.
   schema, hash) only when the reader must use it. Never make internal
   codenames, experiment labels, or shorthand the vocabulary of the
   document.
+- **Working labels never become the reader's vocabulary.** This covers
+  study candidate names (c2, c5l), file and directory names
+  (`a8_v3_c2_punct`), version tags (V3), workstream or agent nicknames
+  ("ceiling 1"), branch names, commit and checksum prefixes, mode flags
+  (`PAR 1`) and console verbs. It applies everywhere a reader sees prose:
+  documents, commit messages, issue text, status updates and chat replies.
+  Describe the thing by what it is or does ("the V3 model with 8-bit
+  activations on the layers whose weights are already 8-bit"; "the
+  bit-identical P4 speed work"; "dual-core recognition"). Give an
+  identifier only after that description, and only where the reader must
+  use it: a command to run, a file to open, a commit to check.
 - Label status explicitly — implemented, qualified, research-only,
   unsupported — rather than implying it.
 - State evidence as conditions, measurement, result, and conclusion — not
