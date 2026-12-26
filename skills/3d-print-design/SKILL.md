@@ -35,8 +35,9 @@ Each layer shrinks as it cools and pulls inward on the layers below. This lifts 
 1. **Look at the first-layer section, not the outline from above.** A groove or notch through the bottom splits it and makes new free ends that the outer outline does not show. Thin walls lift too, because they have little area on the plate.
 2. **Shorten and soften.** Split long parts, round upright corners (4 mm or more, reported), and keep the first layer in one piece where the design allows. A relief slot shortens the pull, but one that cuts the first layer needs its own hold-down.
 3. **Use a brim by default, and set it by hand.** Choose the outer brim, 5 mm wide, for any part with long or thin walls or sharp corners, and for any material that warps more than PLA. Leave it off only for a compact part with a broad, solid base, or when a clean bottom edge matters more, and state the reason. Bambu Studio's automatic brim checks only whether the part could topple. It adds nothing for warp.
-4. **Let the slicer draw the brim.** A brim or disc modelled into the part either fuses to it or stands clear and holds nothing. Where a full brim is too much, use the slicer's painted brim ears at the free ends.
-5. **Set the material's conditions.** ABS, ASA, PC and nylon need an enclosed, warm chamber. A brim alone does not hold large parts in these materials.
+4. **Let the slicer draw the brim.** Its lines run beside the part's edge, one layer high, so it can peel off along that edge. A brim or disc modelled into the part either fuses to it and tears the edge, or stands clear and holds nothing. Where a full brim is too much, use the slicer's painted brim ears at the free ends.
+5. **Give the brim an upright edge to peel from.** Keep the outline of the first two layers the same. Start any bottom chamfer above them, and set these two layers in from the visible face, so that what is left of the brim stays hidden. A chamfer that starts at the plate puts the second layer on top of the brim, which fuses them (sliced).
+6. **Set the material's conditions.** ABS, ASA, PC and nylon need an enclosed, warm chamber. A brim alone does not hold large parts in these materials.
 
 Read `references/warp-and-brims.md` for the materials table, the brim gap and how to peel a brim cleanly.
 
@@ -54,7 +55,7 @@ Read `references/supports.md` before modelling a support. The principles:
 - **Wall thickness:** use whole numbers of lines. At a 0.4 mm nozzle, 2, 3 and 4 walls are about 0.8, 1.2 and 1.6 mm. Other thicknesses leave thin gap fill.
 - **Strength:** add walls before infill. Keep the layer height at or under half the nozzle diameter. Avoid grid infill for tall or fast prints, since its lines cross and leave bumps the nozzle can strike.
 - **Seam:** give the slicer a concave corner or a back edge to hide it in. Paint it away from support contacts and thin edges.
-- **First layer spread:** the first layer is pressed wider than the rest. The slicer's elephant foot compensation shrinks it to match, and Bambu Studio profiles have this on. If the bottom edge has a chamfer of 0.3 mm or more, set the compensation to 0, since the chamfer already hides the spread. This also brings the brim closer (see the gap table in `references/warp-and-brims.md`).
+- **First layer spread:** the first layer is pressed wider than the rest. The slicer's elephant foot compensation shrinks it to match, and Bambu Studio profiles have this on. Keep it on when the part has a brim: without it the first layer sits about 0.15 mm closer to the brim and is more likely to fuse to it (see the gap table in `references/warp-and-brims.md`).
 - **Fits:** start with 0.2 mm of clearance per side for a loose fit, 0.1 mm for a tight one and 0.3 mm for moving parts (documented). Upright holes print small; add about 0.2 mm to the diameter or drill them.
 - **Size:** PLA shrinks about 0.35 %, PETG 0.4 %, ABS and ASA 0.7 % (measured). Correct for this on long parts.
 - **Even cooling:** a sudden change in layer area changes the gloss. Keep the section steady or print more copies at once.

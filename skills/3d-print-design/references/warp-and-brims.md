@@ -33,7 +33,7 @@ Bed, chamber and fan are Bambu Lab profile values for a textured PEI plate (docu
 |---|---|---|
 | `brim_type` | `outer_only` | `auto_brim` in Bambu Studio multiplies its warp estimate by zero, so long, thin and flat parts get no brim [6]. OrcaSlicer keeps the estimate, but the result still needs checking. |
 | `brim_width` | 5 mm; 8–10 mm for ABS, ASA, PC and nylon | 5 mm is the Bambu Lab profile value. The wider value is a guess, since no controlled width test was found. |
-| `brim_object_gap` | 0.1 mm; 0 for a part that has lifted before | See below. |
+| `brim_object_gap` | 0.1 mm | See below. For a part that has lifted before, widen the brim or line the inside as well before closing the gap. |
 
 - `outer_and_inner` also lines holes. Use it for thin rings and frames when the outer brim alone has not held.
 - An outer brim follows each separate piece of the first layer, so it also covers the ends beside a groove at least about 1.5 mm wide (derived).
@@ -47,9 +47,15 @@ Bed, chamber and fan are Bambu Lab profile values for a textured PEI plate (docu
 | 0 | 0.15 mm | 0.13 mm |
 | 0 | 0 | touching |
 
-First-layer squish closes part of this. No measurement of peel force against gap was found for any material. If the brim lets go, reduce the gap. If it fuses, raise the gap by 0.05 mm, and check the first-layer height and flow, which are common causes.
+First-layer squish closes part of this. The compensation of 0.15 mm is the profile's estimate of how far the first layer spreads. If the part and the brim both spread that far, a setting of 0.1 mm leaves them just touching (derived). Some users report that the brim did not hold even at 0, so watch the first layers.
 
-**Brims and discs modelled into the part (sliced).** With 0.15 mm compensation, a gap of 0.05 mm or less in one mesh closes and the brim fuses. A gap of 0.1 mm opens to about 0.4 mm and holds nothing. A fused disc holds hard but has to be cut off with a knife, and its lines run through the part's edge.
+**Why a light contact is enough.** Warp loads the brim along its length at once, while peeling loads only the few millimetres at the moving front. The brim is also a thin strip that lifts off the plate at its inner edge under a small force, so a stronger bond to the part adds scars and little hold. For more hold, add brim area (derived).
+
+**The second layer must not reach over the brim.** With a 45° chamfer from the plate up, the second layer covered the innermost brim line by about 0.1 mm along most of the edge, at a 0.1 mm gap and 0.2 mm layers. With the first two layers upright and the chamfer above them, it covered none (sliced).
+
+No measurement of peel force against gap was found for any material. If the brim lets go, reduce the gap. If it fuses, raise the gap by 0.05 mm, and check the first-layer height and flow, which are common causes.
+
+**Brims and discs modelled into the part (sliced).** With 0.15 mm compensation, a gap of 0.05 mm or less in one mesh closes and the brim fuses. A gap of 0.1 mm opens to about 0.4 mm and holds nothing. A fused disc has to be cut off, and its lines run through the part's edge. Discs 0.4 mm thick on five matte PLA test parts left torn edges wherever they were removed.
 
 ## Peeling a brim cleanly
 
