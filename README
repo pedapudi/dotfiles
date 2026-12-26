@@ -22,6 +22,10 @@ before it starts the task.
   review of the result.
 - elegant-part-design: designs visible mechanical parts in parametric CAD, with
   command references for SolidCraft and Autodesk Fusion.
+- 3d-print-design: designs and slices parts for filament 3D printing, covering
+  warp by material, brims and built-in supports that come off cleanly, and
+  shapes that need no support. Its script needs Python 3 and lists the corners
+  of a sliced file that no brim holds.
 - circuit-pcb-design: designs a circuit and its printed circuit board, from the
   requirements interview to an order.
 - pcb-preorder-check: checks a KiCad 9 board against datasheets, the
