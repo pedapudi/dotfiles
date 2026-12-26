@@ -52,7 +52,9 @@ Read `references/supports.md` before modelling a support. The principles:
 
 ## 5. Surface, strength and fit
 
-- **Wall thickness:** use whole numbers of lines. At a 0.4 mm nozzle, 2, 3 and 4 walls are about 0.8, 1.2 and 1.6 mm. Other thicknesses leave thin gap fill.
+- **Remove thin leftovers.** Two cutouts close together leave a sliver between them that nobody designed. It warps, wobbles under the nozzle and snaps when handled. Ask what it is for. If it has no job, delete it by joining the two cutouts into one opening. If it has a job, move the cutouts apart.
+- **Thickness of the walls that stay:** make them at least four lines wide, two for each face, and about 2 mm at a 0.4 mm nozzle. Go thinner only where the part has to flex or the space forces it, and say so. A wall held at one end only, such as a tongue at an edge, needs about twice that (calculated for a finger pushing on a PLA tongue 34 mm tall and 8 mm wide). Use whole numbers of lines, since other thicknesses leave thin gap fill.
+- **Check for thin places** in sections at several heights, after all cutouts are made. Shrink each section by half the least wall and grow it back by the same amount. What does not come back, apart from the tips of sharp corners, is too thin.
 - **Strength:** add walls before infill. Keep the layer height at or under half the nozzle diameter. Avoid grid infill for tall or fast prints, since its lines cross and leave bumps the nozzle can strike.
 - **Seam:** give the slicer a concave corner or a back edge to hide it in. Paint it away from support contacts and thin edges.
 - **First layer spread:** the first layer is pressed wider than the rest. The slicer's elephant foot compensation shrinks it to match, and Bambu Studio profiles have this on. Keep it on when the part has a brim: without it the first layer sits about 0.15 mm closer to the brim and is more likely to fuse to it (see the gap table in `references/warp-and-brims.md`).
@@ -68,7 +70,7 @@ Slice with the real printer, nozzle and filament profile, then:
 1. Run `python3 scripts/first_layer.py <sliced file>`. It lists each separate piece of the first layer and every outward corner with no brim beside it. Hold each listed corner, or say why it can stay free.
 2. Look at the layers where supports meet the part. The part's outer wall must run unbroken past each tine, and each gap under a face must show an empty layer.
 3. Look at the first layer over each open span. Its lines must run the short way, from one support to the next. The slicer chooses the direction and can lay lines 260 mm long over a 25 mm gap (sliced). Set `bridge_angle` for that part or region: 90 runs the lines front to back, 180 runs them left to right, and 0 means automatic.
-4. Check for unexpected supports, and that thin walls and small contacts were not dropped.
+4. Check for unexpected supports, for thin leftovers between cutouts, and that small contacts were not dropped.
 
 If a fit, a gap or a contact decides whether the part works and no value here is measured for that material, print a small test piece of that detail first.
 
