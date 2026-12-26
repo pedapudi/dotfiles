@@ -3,15 +3,31 @@ Personal configuration files and reusable assistant skills.
 Skills
 ------
 
-The writing skill is in skills/writing/SKILL.md. It defines rules for
-clear, self-contained prose. The reference directory contains editing
-examples and a verification checklist. Copy the entire skills/writing
-directory into your assistant's skills directory to include these references.
+Each directory under skills/ is one skill: a SKILL.md file with a name, a
+description and plain Markdown instructions, plus any reference files and
+scripts it uses. The instructions are written for any coding agent.
 
-The agent-delegate skill is in skills/agent-delegate. It hands a task to
-another command-line agent (Claude Code, Codex or Gemini through agy) with
-quota checks, an isolated worktree, a self-contained brief and a result review.
-Copy the whole directory, scripts included, into the skills directory.
+To install a skill, copy its whole directory into ~/.agents/skills/, where
+Codex looks for skills. For Claude Code, link it from there:
+
+    ln -s ../../.agents/skills/writing ~/.claude/skills/writing
+
+For an agent that does not load skills, tell it to read the SKILL.md file
+before it starts the task.
+
+- writing: rules for clear, self-contained prose, with editing examples and a
+  verification checklist.
+- agent-delegate: hands a task to another command-line agent (Claude Code,
+  Codex or Gemini through agy) with quota checks, a self-contained brief and a
+  review of the result.
+- elegant-part-design: designs visible mechanical parts in parametric CAD, with
+  command references for SolidCraft and Autodesk Fusion.
+- circuit-pcb-design: designs a circuit and its printed circuit board, from the
+  requirements interview to an order.
+- pcb-preorder-check: checks a KiCad 9 board against datasheets, the
+  assembler's part models and live stock before an order. The scripts need
+  Python 3 and kicad-cli. scripts/vendor holds MIT-licensed code from
+  Bouni/kicad-jlcpcb-tools.
 
 Assistant instructions
 ----------------------

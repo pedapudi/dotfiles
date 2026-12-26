@@ -243,10 +243,14 @@ Run the pass in `reference/checklist.md`. In brief:
 
 ## When the user gives new writing feedback
 
-Generalize it. A comment on one sentence is a rule about a class of
-sentences: fix the instance, sweep the document for the class, and add the
-generalized rule to this skill (and to project memory if project-specific).
-The reference examples grew exactly this way.
+A comment on one sentence is about a class of sentences. Find which of the
+two master tests the sentence failed, and why you didn't see it. Fix that
+instance, then fix every sentence in the document that fails the same way.
+Add the case to `reference/examples.md` as a before/after pair, tagged with
+the test it failed. Change a rule here only when the feedback shows you had
+misunderstood it, and prefer sharpening or removing an existing rule to
+adding a new one. Every rule added makes the remaining rules carry less
+weight.
 
 ## Reference files
 

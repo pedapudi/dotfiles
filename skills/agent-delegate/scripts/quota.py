@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Show how much quota is left for Claude, Codex and Gemini (Neon, via agy). Makes no model calls.
+"""Show how much quota is left for Claude, Codex and Gemini (Neon or Helium, via agy). Makes no model calls.
+neon and helium read the same pool: all Gemini models in agy share one 5-hour and one weekly window.
 
-quota.py [claude|codex|neon ...] [--min PERCENT]          check once
+quota.py [claude|codex|neon|helium ...] [--min PERCENT]          check once
 quota.py ... --watch [--min PERCENT] [--every SECONDS]    for the Monitor tool: prints the start value,
                                                           each 10-point drop, crossing --min, and read failures
 Exit: 0 fine, 3 a window is below --min, 4 could not read a window.
@@ -52,15 +53,15 @@ def codex():
     return [(('' if k == 'codex' else k + ' ') + span(w['windowDurationMins']), 100 - w['usedPercent'], when(w['resetsAt']))
             for k, l in limits.items() for w in (l.get('primary'), l.get('secondary')) if w]
 
-READ = {'claude': claude, 'codex': codex, 'neon': neon}
+READ = {'claude': claude, 'codex': codex, 'neon': neon, 'helium': neon}
 
 def check(names):
     out = []
     for n in names:
         try:
             rows = READ[n]()
-            # Neon must show its 5-hour window, or the reading is not usable.
-            if not rows or (n == 'neon' and not any(r[0] == '5h' for r in rows)): raise ValueError('expected window missing')
+            # The Gemini pool must show its 5-hour window, or the reading is not usable.
+            if not rows or (n in ('neon', 'helium') and not any(r[0] == '5h' for r in rows)): raise ValueError('expected window missing')
             out += [(n, *r) for r in rows]
         except Exception as e:
             out.append((n, 'UNREADABLE', None, repr(e)))
@@ -70,7 +71,7 @@ def show(r): return f'{r[0]} {r[1]}: {r[2]:.1f}% left, resets {r[3]}' if r[2] is
 
 a = argparse.ArgumentParser(); a.add_argument('who', nargs='*'); a.add_argument('--min', type=float, default=0)
 a.add_argument('--watch', action='store_true'); a.add_argument('--every', type=int, default=90); a = a.parse_args()
-who = a.who or list(READ)
+who = a.who or ['claude', 'codex', 'neon']  # helium would repeat the neon pool
 if set(who) - set(READ): sys.exit('unknown: ' + ', '.join(set(who) - set(READ)))
 last, bad = {}, set()
 while True:

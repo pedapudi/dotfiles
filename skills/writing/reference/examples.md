@@ -208,3 +208,31 @@ kernel that widens those weights to 8 bits first."
 directory name came from the study and the agents' work; the reader saw
 them first in the question. Each is replaced by what it is; the directory
 name belongs only in the instruction that installs it.)*
+
+## Describe what the page offers, not its status or what is absent
+
+**Before:** "Both carry eight cards on one twelve-socket backplane, and
+neither uses loose washers or spacers." / "Not yet built. Strength, cooling
+and fit are calculated, not tested."
+**After:** "3D models, drawings and part files. Both chassis hold NVIDIA RTX
+PRO 6000 Blackwell Max-Q cards on a Miwin MG-SW510B backplane."
+*(Owner's correction on a page of CAD models and drawings; fails the
+no-hidden-context test. The missing washers answered an earlier design that
+the reader never saw. The same fault appeared in part notes, "No comb,
+channel or weld", and in drawing notes. A limitation that affects a decision
+belongs once, in the engineering notes.)*
+
+## Say what the product does before describing the problem
+
+**Before:** "Inserts that fit what is really in the bin." / "Packout bins
+look like plain boxes. Inside are bevels, leaning walls and holders for the
+separators, and an insert has to clear them all."
+**After:** "3D-printed tool inserts for Packout." / "Squeaky Cheese designs
+inserts for Milwaukee Packout bins and drawers from a photo of your tools.
+The catalog below shows the inside of 20 containers, with dimensions and CAD
+files."
+*(Owner's correction on a home page; fails the first-reading test. The
+opening set up an appearance and overturned it, and used "clear" and
+"separators" before saying what the page was for. The same fault appeared in
+section labels: "What gets in the way" became "Separator holders", and "Where
+the numbers come from" became "Sources".)*

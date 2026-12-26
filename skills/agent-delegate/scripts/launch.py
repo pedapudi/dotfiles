@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Run claude, codex or agy with quota guarded: refuse if low or unreadable, log quota during the run, print before and after.
 
-launch.py claude|codex|neon [--also AGENT] [--min 10] [--log FILE] [--nested] -- <full claude, codex or agy command>
+launch.py claude|codex|neon|helium [--also AGENT] [--min 10] [--log FILE] [--nested] -- <full claude, codex or agy command>
 Output of the command goes where the caller redirects it; quota lines go to stderr and --log.
 Exit: the command's own exit code, 73 not started because of quota, 74 bad arguments,
 75 not started because the caller is itself a delegated agent (--nested allows it).
 """
 import argparse, os, subprocess, sys
 Q = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'quota.py')
-BIN = {'claude': 'claude', 'codex': 'codex', 'neon': 'agy'}
+BIN = {'claude': 'claude', 'codex': 'codex', 'neon': 'agy', 'helium': 'agy'}
 argv = sys.argv[1:]
 if '--' not in argv: print('launch.py: put the command after --', file=sys.stderr); sys.exit(74)
 i = argv.index('--'); cmd = argv[i + 1:]
